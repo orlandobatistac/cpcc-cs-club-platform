@@ -2,11 +2,70 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CPCC Computer Science Club • Layout study</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#15283e;font:16px/1.45 Arial,sans-serif}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;font-weight:600;padding:10px 14px}button:hover{text-decoration:underline}button:focus-visible{outline:3px solid #e68912}aside,header,nav,.row,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}aside{background:#112239;color:white;justify-content:center;padding:12px;font-size:14px}aside small{color:#c4d0de}aside button{border-radius:6px}button[aria-pressed=true]{background:#fff;color:#12263e}main,header,footer{width:min(1120px,92%);margin:auto}header,.row{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid #15283e40}strong{font-size:19px;letter-spacing:-.7px}.logo{display:inline-block;background:#193fc6;color:white;font:bold 20px monospace;padding:9px;margin-right:10px;border-radius:9px}.action{background:#163ac2;color:#fff;border-radius:8px;padding:13px 20px}main{padding:30px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5.9vw,78px);line-height:1;letter-spacing:-.065em;margin:20px 0}h2{font-size:30px;letter-spacing:-1.4px}h3{font-size:24px;letter-spacing:-1px}p{max-width:48ch;margin:12px 0 22px;color:#465669}small,.tag{font:bold 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}.hero,.split,.grid{display:grid;gap:20px}.hero{grid-template-columns:1.1fr 1fr;align-items:center;padding:15px 0 32px}.art{overflow:hidden;border-radius:18px;color:#d5fa72;background:#173dc5}.art svg{width:100%;display:block}.grid{grid-template-columns:repeat(3,1fr);margin:16px 0 28px}article,.panel{background:white;border:1px solid #15283e25;padding:24px;border-radius:14px}article button,.row button:not(.action),.link{padding:6px 0;color:#173db7}article{display:flex;flex-direction:column;align-items:start}article .art{width:100%;margin-bottom:18px}article button{margin-top:auto}article small{margin-bottom:10px}.dark{background:#142941;color:white}.dark p{color:#dbe4ed}.lime{background:#d3fa78;color:#15283e;border-radius:8px}.lime p{color:#25393e}.split{grid-template-columns:1.65fr 1fr}.panel{padding:clamp(22px,4vw,52px)}.line{border-top:1px solid #8393a755;padding:18px 0;display:flex;align-items:center;gap:16px}.avatar{background:#dce6ff;padding:14px;border-radius:50%;font-weight:bold}.date{font-size:clamp(50px,8vw,100px);letter-spacing:-.08em;line-height:1.1}.space{margin:30px 0 14px}footer{padding:22px 0;border-top:1px solid #15283e40;color:#485869;font-size:14px}dialog{border:none;max-width:min(440px,90%);border-radius:16px;padding:30px;color:#142941}dialog::backdrop{background:#10243c99}dialog h2{margin-top:12px}
-@media(max-width:780px){.hero,.grid,.split{grid-template-columns:1fr}header{justify-content:center}nav,.tabs{justify-content:center;gap:2px}nav button,aside button{font-size:13px;padding:9px 6px}nav .action{padding:9px}aside{gap:4px}aside small{display:none}main{padding:16px 0}.hero{gap:24px}.row{gap:4px}.panel{padding:22px}article{padding:18px}.line{flex-wrap:wrap}strong{font-size:17px}}
+*{box-sizing:border-box}
+body{margin:0;color:#232527;font:16px/1.5 Arial,sans-serif}
+button{background:none;border:0;padding:10px 0;font:inherit;color:inherit;cursor:pointer}
+button:hover{text-decoration:underline;text-underline-offset:5px}
+button:focus-visible{outline:3px solid #007396;outline-offset:3px}
+aside,header,nav,.tabs,.brand,.hero,.event,.project,.people{display:flex;align-items:center}
+aside{justify-content:center;background:#f6f5f1;font-size:13px;color:#636466}
+.tabs,nav{gap:28px}
+.tabs button{border-bottom:3px solid transparent}
+[aria-pressed=true]{border-color:#b6a269!important;color:#151515;font-weight:bold}
+main,header,footer{width:min(1080px,88%);margin:auto}
+header,footer,.event,.project,.people{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #e6e5e0}
+.brand{gap:14px;font-size:18px;font-weight:bold;line-height:1.25;letter-spacing:-.5px}
+.brand small{display:block;margin-bottom:3px;font-size:10px}
+.logo{font:bold 30px monospace;letter-spacing:-4px;border-bottom:4px solid #b6a269;padding:0 5px 4px 0}
+nav{font-size:15px}
+.action{background:#b6a269;color:#101010;padding:11px 21px;font-weight:600;border-radius:4px}
+small{font:600 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.6px;color:#636466}
+.hero{justify-content:space-between;gap:24px;padding:56px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(44px,6.1vw,80px);line-height:1.04;letter-spacing:-.06em;font-weight:600;margin:17px 0 20px}
+em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em}
+p,footer{color:#636466}
+p{max-width:47ch;font-size:18px}
+svg{width:36%;max-width:350px;height:auto}
+.event{padding:24px 0;border-block:1px solid #d4d5d7;gap:20px}
+.event strong{margin-right:auto;font-size:20px}
+.link,.project b,dialog p button{color:#007396;font-weight:600}
+h2{font-size:26px;letter-spacing:-1px}
+section{margin:40px 0}
+.project{width:100%;gap:15px;text-align:left;border-bottom:1px solid #e6e5e0;padding:20px 0}
+.project strong{width:23%;font-size:21px;letter-spacing:-.6px}
+.project span{flex:1;color:#636466}
+.project b{font-size:22px}
+.index{padding-top:52px}
+.index .project{padding:30px 0}
+.index .project strong{font-size:26px}
+.people{padding:24px 0;gap:16px}
+footer{border-top:1px solid #e6e5e0;padding:24px 0;font-size:13px}
+.calendar{border-left:3px solid #b6a269;padding-left:36px;min-width:30%}
+.calendar strong{display:block;font-size:36px;letter-spacing:-2px}
+dialog{border:0;border-top:5px solid #b6a269;max-width:min(92%,440px);padding:32px}
+dialog::backdrop{background:#15232c80}
+dialog p{margin:16px 0 24px}
+dialog p button{display:block}
+@media(max-width:760px){
+header,.hero,.event,.people{flex-direction:column;align-items:start;gap:15px}
+nav{justify-content:space-between;width:100%;gap:5px;font-size:14px}
+.action{padding:10px 12px}
+.tabs{gap:18px}
+.hero,.index{padding:36px 0}
+.hero svg{display:none}
+.event{gap:5px}
+.project{flex-wrap:wrap;gap:5px}
+.project strong{width:85%}
+.project span{order:3;flex-basis:100%}
+.calendar{padding-left:16px}
+p{font-size:16px}
+section{margin:24px 0}
+}
 </style>
-<aside><small>Layout study</small><div class="tabs" id="tabs"></div><small>Sample data</small></aside>
-<header><strong><span class="logo">&lt;/&gt;</span>CPCC Computer Science Club</strong><nav id="nav"></nav></header>
+<aside><div class="tabs" id="tabs" aria-label="Layout options"></div></aside>
+<header><div class="brand"><span class="logo" aria-hidden="true">&lt;/&gt;</span><div><small>Central Piedmont</small>Computer Science Club</div></div><nav id="nav"></nav></header>
 <main id="view"></main>
 <footer>Student-led at Central Piedmont • Design preview only. All names, projects and meetings are examples.</footer>
 <dialog id="popup"><small>Club preview</small><h2 id="subject"></h2><p id="detail"></p><form method="dialog"><button class="action">Back to portal</button></form></dialog>
@@ -18,19 +77,32 @@ const $=id=>document.getElementById(id),projects=[
 const info={Join:['Join the club','The interest form will ask for your name, email and interests. This preview does not collect information.'],Events:['Build night','Thursday, January 21 · 4–5 PM · Campus lab. Bring a laptop or pair up with another student. Beginners welcome.'],Members:['Meet the team','Alex Chen · AI and Python. Jules Ortiz · Web design. Sam Reed · Game development.'],Projects:['Explore projects',projects.map(x=>x[0]).join(' • ') ]};
 projects.forEach(x=>info[x[0]]=[x[0],x[3]]);
 const btn=(id,label=id,cls='')=>`<button class="${cls}" data-item="${id}">${label}</button>`;
-$('nav').innerHTML=['Projects','Members','Events'].map(x=>btn(x)).join('')+btn('Join','Join club →','action');
-const art=(i,large=false)=>`<div class="art" style="background:${['#193ec8','#d4f779','#f7ae8c'][i]}"><svg aria-hidden="true" viewBox="0 0 480 ${large?340:220}"><defs><pattern id="g${i}" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="${i?'#162844':'white'}" opacity=".38"/></pattern></defs><rect width="100%" height="100%" fill="url(#g${i})"/><g transform="translate(240 ${large?170:110}) scale(${large?1.34:1})">${[
-'<g stroke="white" fill="none" stroke-width="2"><ellipse rx="142" ry="52" transform="rotate(-28)"/><ellipse rx="142" ry="52" transform="rotate(28)"/></g><circle cx="-125" cy="67" r="9" fill="white"/><circle cx="126" cy="64" r="9" fill="#d4fa72"/><path fill="#d4fa72" d="M0 -95Q9 -10 83 0Q9 10 0 95Q-9 10 -83 0Q-9 -10 0 -95"/><circle r="14" fill="#193ec8"/>',
-'<path d="M-124 60V-52L-45 -74L45 -45L124 -64V48L45 70L-45 40Z" fill="#fff" stroke="#162844" stroke-width="5"/><path d="M-45 -74V40M45 -45V70" stroke="#162844" stroke-width="4"/><path d="M0 44Q-78 -44 0 -62Q78 -44 0 44" fill="#193ec8"/><circle cy="-25" r="12" fill="white"/>',
-'<path fill="#162844" d="M-80 -65H30V-45H62V-8H30V12H80V40H14V70H-19V36H-60V66H-94V14H-63V-14H-80Z"/><rect x="0" y="-48" width="16" height="16" fill="white"/><path stroke="#162844" stroke-width="9" d="M-154 -37H-100M-187 -10H-117M-150 16H-110"/>'][i]}</g></svg></div>`;
-const cards=()=>'<section class="grid">'+projects.map(([name,tag,desc],i)=>`<article>${art(i)}<small>${tag}</small><h3>${name}</h3><p>${desc}</p>${btn(name,'View project →')}</article>`).join('')+'</section>';
-const meet='<small>Jan 21 · 4 PM</small><h3>Build night</h3><p>Bring a laptop and build something together.</p>'+btn('Events','Meeting details →');
-const join=btn('Join','Join the club →','action');
-const views=[
-()=>`<section class="hero"><div><small>Central Piedmont · Charlotte, NC</small><h1>Find your people.<br>Build together.</h1><p>Learn to code, meet other students and ship your first project. All experience levels welcome.</p>${join} ${btn('Events','Next meeting →')}</div>${art(0,true)}</section><h2>Inside the club</h2><section class="grid"><article class="lime">${meet}</article><article><small>Featured project</small><h3>Spark AI</h3><p>${projects[0][2]}</p>${btn('Spark AI','View project →')}</article><article><small>Community</small><h3>Meet our members</h3><p>Find teammates who share your interests.</p>${btn('Members','Meet the team →')}</article></section>`,
-()=>`<small>Student showcase / 01</small><div class="row"><h1>Made by students.</h1>${join}</div><p>Explore the work. Pick a project. Find a way to help.</p>${cards()}<section class="row panel lime"><h2>Build night · Jan 21</h2>${btn('Events','Meeting details →')}</section>`,
-()=>`<div class="split"><section class="panel dark"><small>Next meeting · Campus lab</small><h1>Build night</h1><p>Bring an idea or join a team. Your first meeting is a great place to start.</p><div class="date">Jan 21</div><p>Thursday · 4–5 PM</p>${btn('Events','Meeting details →','lime')}</section><section class="panel"><small>Community</small><h2 class="space">Meet the team</h2>${['Alex Chen · AI','Jules Ortiz · Web','Sam Reed · Games'].map(x=>'<div class="line"><span class="avatar">'+x[0]+'</span>'+x+'</div>').join('')}${join}</section></div><h2 class="space">On the workbench</h2>${projects.map(x=>'<div class="row line"><h3>'+x[0]+'</h3><small>'+x[1]+'</small>'+btn(x[0],'View project →','link')+'</div>').join('')}`];
+$('nav').innerHTML=['Projects','Members','Events'].map(x=>btn(x)).join('')+btn('Join','Join club','action');
+const orbit = `<svg viewBox="0 0 360 320" aria-hidden="true">
+  <g fill="none" stroke="#b6a269" stroke-width="1.1">
+    ${Array.from({length:28},(_,j)=>`<ellipse cx="180" cy="160" rx="151" ry="68" transform="rotate(${j*5-64} 180 160)"/>`).join('')}
+  </g>
+  <circle cx="180" cy="160" r="9" fill="#007396"/>
+</svg>`;
+const meeting = `<div class="event"><small>Next meeting</small><strong>Build night</strong>
+<span>Jan 21 &nbsp;·&nbsp; 4 PM &nbsp;·&nbsp; Campus lab</span>${btn('Events','Details →','link')}</div>`;
+const list = projects.map(([name,tag,desc])=>`<button class="project" data-item="${name}">
+  <strong>${name}</strong><span>${desc}</span><b aria-hidden="true">→</b></button>`).join('');
+const people = `<div class="people"><h2>Club members</h2>${btn('Members','Meet the team →','link')}</div>`;
+const views = [
+  () => `<div class="hero"><div><small>Charlotte, NC &nbsp; / &nbsp; Student-led</small>
+    <h1>Learn to code.<br><em>Build together.</em></h1>
+    <p>Meet other Central Piedmont students and work on real projects. Beginners are welcome.</p></div>${orbit}</div>
+    ${meeting}<section><h2>Student projects</h2>${list}</section>`,
+  () => `<div class="index"><small>Student showcase</small><h1>Our <em>projects.</em></h1>
+    <p>Pick a project to see where you can help.</p><section>${list}</section></div>${meeting}${people}`,
+  () => `<div class="hero"><div><small>Next meeting</small><h1>Build <em>night.</em></h1>
+    <p>Bring an idea or join a team. We’ll pair you with another student for an hour of coding.</p></div>
+    <div class="calendar"><small>Thursday</small><strong>January 21</strong><p>4–5 PM · Campus lab</p>
+    ${btn('Events','Meeting details →','link')}</div></div>
+    ${people}<section><h2>Projects to join</h2>${list}</section>`
+];
 function render(i){$('view').innerHTML=views[i]();[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 $('tabs').innerHTML=['A · Community','B · Projects','C · Events'].map((x,i)=>`<button onclick="render(${i})">${x}</button>`).join('');render(0);
-document.addEventListener('click',e=>{let k=e.target.dataset.item;if(!k)return;let [title,body]=info[k];$('subject').textContent=title;$('detail').textContent=body;if(k==='Projects')projects.forEach(x=>$('detail').insertAdjacentHTML('beforeend',btn(x[0])));if(!$('popup').open)$('popup').showModal()})
+document.addEventListener('click',e=>{let k=e.target.closest("button")?.dataset.item;if(!k)return;let [title,body]=info[k];$('subject').textContent=title;$('detail').textContent=body;if(k==='Projects')projects.forEach(x=>$('detail').insertAdjacentHTML('beforeend',btn(x[0])));if(!$('popup').open)$('popup').showModal()})
 </script></html>
