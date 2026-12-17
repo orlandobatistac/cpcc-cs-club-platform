@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPCC CS Club · Student portal preview</title>
+<style>
+:root{color-scheme:dark;--gold:#f2cf81;--rule:#d4b26b66;--ink:#faf7ef;--bg:#090a0c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.5vw,25px)/1.4 Arial,sans-serif}
+header,nav,.brand,footer,form,.quick{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:1.35vw 4%;border-bottom:1px solid var(--rule)}
+a,button{color:inherit;background:none;text-decoration:none;font:inherit;cursor:pointer;border:0;padding:0}
+button:hover,a:hover,nav [aria-current]{color:var(--gold)}
+:focus-visible{outline:2px solid #76e8e4;outline-offset:5px}
+.brand{font-size:clamp(20px,2.4vw,42px);font-weight:700;letter-spacing:-.04em;gap:.6em}
+.brand span{color:var(--gold);font:bold 1.12em monospace;letter-spacing:-.13em;margin-right:.1em}
+nav{gap:3vw;font-weight:500}
+.join,.cta{border:1px solid var(--gold);border-radius:8px;padding:.46em 1em}
+.cta,form button{display:inline-block;background:linear-gradient(115deg,#e1b75e,#ffe49c);color:#15110c;font-weight:bold;border:0;padding:.75em 1.4em}
+.cta:hover,form button:hover{filter:brightness(1.1);color:#080808}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.04;letter-spacing:-.05em}
+main{max-width:1880px;margin:auto}
+[hidden]{display:none!important}
+.home{display:grid;grid-template-columns:70% 30%;min-height:clamp(630px,54vw,1030px);padding:2.3vw 0}
+.feature{border-right:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}
+.wave{aspect-ratio:1110/462;width:100%;background:url('../docs/concepts/living-canvas.png') 0 23% / 142.88% auto no-repeat;mask-image:linear-gradient(black 73%,transparent 86%);animation:shine 6s ease-in-out infinite alternate}
+.copy{padding:0 4vw 1vw;margin-top:-2vw;position:relative}
+.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:clamp(13px,1.45vw,24px);font-weight:bold}
+.copy h1{font-size:min(9vw,170px);margin:.12em 0}
+.copy p{font-size:clamp(20px,2.5vw,45px);margin-bottom:1em}
+.side{display:grid;padding:0 3vw;grid-template-rows:1fr 1fr}
+.side article{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:1.5vw}
+.side article+article{border-top:1px solid var(--rule)}
+.side h2{font-size:clamp(22px,2.5vw,48px);letter-spacing:-.035em}
+.side button{color:var(--gold);font-size:clamp(18px,2vw,36px);text-align:left}
+.side .date{font-size:min(7.4vw,140px);font-weight:bold;line-height:1;letter-spacing:-.06em}
+.side .role{font-size:min(4.4vw,82px);line-height:1.05;letter-spacing:-.04em;font-weight:bold}
+.side p{font-size:min(2.1vw,40px)}
+.side button:hover,.quick button:hover{text-decoration:underline;text-underline-offset:6px}
+.explore{display:grid;grid-template-columns:32% 68%;align-items:center;background:#06090d}
+.intro{padding-left:4vw;position:relative;z-index:1}
+.intro h1{font-size:min(5.3vw,98px);margin-bottom:.55em}
+.sky{position:relative;aspect-ratio:1076/902;background:url('../docs/concepts/constellation.png') right bottom/147.398% auto no-repeat;isolation:isolate}
+.sky:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06090d,transparent 12%),linear-gradient(#06090d,transparent 8%)}
+.sky:after{content:"";position:absolute;inset:0;background:#070a0e;clip-path:polygon(27% 42%,46% 42%,46% 50%,27% 50%,27% 42%,72% 12%,94% 12%,94% 22%,72% 22%,72% 12%,27% 42%,62% 76%,90% 76%,90% 84%,62% 84%,62% 76%,27% 42%)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{z-index:1;position:absolute;text-align:left;display:flex;align-items:center;font-size:min(2.1vw,39px);height:10%;font-weight:500;white-space:nowrap}
+.node:before{content:"";position:absolute;left:0;top:50%;width:4vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff6bf80,transparent 70%);transform:translate(-50%,-50%);animation:shine 2s ease-in-out infinite alternate}
+.node:hover:before{box-shadow:0 0 30px #ffc345}
+.node span{background:#070a0e;box-shadow:0 0 8px 4px #070a0e;padding:0 .12em}
+.spark{left:20.8%;top:40.6%;padding-left:8%}
+.night{left:69.2%;top:12.9%;padding-left:3.3%}
+.team{left:59.4%;top:74.7%;padding-left:3%}
+.sky .spark:before{width:13%;height:50%;background:transparent}
+.terminal{text-align:center;padding:2vw 4% 5vw}
+.ring{width:min(35vw,600px);margin:auto;aspect-ratio:540/387;background:url('../docs/concepts/interactive-terminal.png') 50% 20.8%/293.7% auto no-repeat;mask-image:radial-gradient(ellipse,#000 54%,transparent 72%);animation:shine 3s ease-in-out infinite alternate}
+.terminal h1{font-size:min(4.65vw,90px);margin:.4em 0 .8em}
+form{width:min(70vw,1090px);margin:auto;border:1px solid #838383;border-radius:14px;padding:.56em .7em .56em 1em;gap:1em;background:#191a1d}
+form:focus-within{border-color:var(--gold)}
+form b{color:#51f2f4;font:700 1.5em monospace}
+input{background:transparent;border:0;font:inherit;color:white;width:100%;min-width:0}
+input:focus{outline:none}
+form button{border-radius:9px;padding:.3em .7em;font-size:1.2em}
+.quick{justify-content:center;gap:4vw;margin:2em auto;color:var(--gold)}
+#reply{max-width:700px;margin:1em auto;color:#f4da9e}
+footer{border-top:1px solid #ffffff20;border-bottom:0;color:#acadb2;font-size:13px;gap:20px}
+footer button{white-space:nowrap}
+dialog{background:#121418;border:1px solid var(--rule);border-radius:16px;color:inherit;width:min(92%,530px);padding:32px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+dialog p{margin:20px 0;font-size:18px;color:#dbdbe0}
+dialog button{font-size:16px}
+@keyframes shine{from{filter:brightness(.88)}to{filter:brightness(1.24)}}
+.paused *{animation-play-state:paused!important}
+@media(max-width:820px){
+header{flex-direction:column;gap:14px;padding:15px 3%}
+nav{font-size:14px;gap:clamp(8px,3vw,23px);flex-wrap:wrap;justify-content:center}
+.join{padding:.32em .65em}
+.home,.explore{display:block;min-height:0}
+.feature{border:0}
+.copy,.intro{padding:12px 6% 26px}
+.copy h1{font-size:15vw}
+.side{display:flex;padding:0 6%;border-top:1px solid var(--rule)}
+.side article{width:50%;padding:24px 0;gap:12px;justify-content:start}
+.side article+article{border:0;padding-left:4%;border-left:1px solid var(--rule)}
+.side h2,.side button{font-size:clamp(15px,3vw,23px)}
+.side .date{font-size:10vw}
+.side .role{font-size:5vw}
+.side p{font-size:14px}
+.intro{padding-top:35px}
+.intro h1,.terminal h1{font-size:clamp(34px,8.6vw,60px)}
+.intro br{display:none}
+.node{font-size:3.15vw;min-height:40px;transform:translateY(min(0px,calc(4.19vw - 20px)))}
+.ring{width:76vw;max-width:410px}
+.terminal{padding:6vw 4%}
+form{width:100%;gap:10px}
+.quick{flex-wrap:wrap;gap:18px;font-size:15px}
+footer{padding:18px 5%}
+}
+</style>
+<header>
+<a class="brand" href="#home"><span>&lt;/&gt;</span>CPCC CS Club</a>
+<nav><a href="#explore">Projects</a><button data-info="members">Members</button><button data-info="events">Events</button><a href="#spark">Spark AI</a><button class="join" data-info="join">Join club</button></nav>
+</header>
+<main>
+<section id="home" class="home">
+<div class="feature">
+<div class="wave" aria-hidden="true"></div>
+<div class="copy"><div class="eyebrow">Featured project</div><h1>Spark AI</h1><p>A campus guide built by students.</p><a href="#spark" class="cta">Try the demo</a></div>
+</div>
+<div class="side">
+<article><h2>Next meetup</h2><button class="date" data-info="events">Jan 21</button><p>Build Night · 4 PM</p></article>
+<article><h2>Open role</h2><button class="role" data-info="role">Python<br>developer</button><button data-info="role">Join the team →</button></article>
+</div>
+</section>
+<section class="explore" id="explore" hidden>
+<div class="intro"><h1>Explore our <br>network.</h1><a href="#spark" class="cta">Explore Spark AI</a></div>
+<div class="sky">
+<svg viewBox="0 0 1076 902" aria-hidden="true">
+<defs><filter id="glow" x="-500%" y="-500%" width="1100%" height="1100%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<g id="lights" fill="#ffdd88"></g>
+</svg>
+<a href="#spark" class="node spark"><span>Spark AI</span></a>
+<button data-info="events" class="node night"><span>Build Night</span></button>
+<button data-info="members" class="node team"><span>Student teams</span></button>
+</div>
+</section>
+<section class="terminal" id="spark" hidden>
+<div class="ring" aria-hidden="true"></div>
+<div class="eyebrow">Spark AI · Preview</div>
+<h1>What do you want to build?</h1>
+<form><b>&gt;</b><input aria-label="Ask Spark AI" placeholder="Ask Spark AI..." required maxlength="240"><button aria-label="Submit question">→</button></form>
+<p id="reply" role="status"></p>
+<div class="quick"><a href="#explore">Explore projects</a><button data-info="members">Find a team</button><button data-info="events">Join a meetup</button></div>
+<small>Sample replies only · No messages are sent.</small>
+</section>
+</main>
+<footer><span>Student-led concept · Sample projects, roles and events</span><button id="motion">Pause motion</button></footer>
+<dialog aria-labelledby="title"><h2 id="title"></h2><p id="description"></p><button class="cta">Close</button></dialog>
+<script>
+const $=s=>document.querySelector(s);
+function route(){
+ const current=['#spark','#explore'].includes(location.hash)?location.hash:'#home';
+ document.querySelectorAll('main section').forEach(s=>s.hidden=s!==$(current));
+ document.querySelectorAll('nav a').forEach(a=>a.hash===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+const info={
+ members:['Student teams','Spark AI brings together students interested in Python, interface design and testing. Try the demo, then bring a question to Build Night.'],
+ events:['Build Night','January 21 · 4 PM. Bring an idea or pair up with a teammate to test Spark AI. This is a sample event.'],
+ role:['Python developer','Help Spark AI find answers to campus questions. Start with a small Python function and test it with another club member. This role is an example.'],
+ join:['Join the club','The planned sign-up form will let you share your interests and find a team. Registration is unavailable in this preview.']
+};
+document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{
+ const [title,body]=info[b.dataset.info];$('#title').textContent=title;$('#description').textContent=body;$('dialog').showModal()
+});
+$('dialog button').onclick=()=>$('dialog').close();
+$('form').onsubmit=e=>{
+ e.preventDefault();const q=$('input').value.trim().toLowerCase();
+ const key=/event|meet|when|reuni|cuándo/.test(q)?'events':/python|role|program/.test(q)?'role':/join|register|inscri/.test(q)?'join':/team|member|equipo/.test(q)?'members':null;
+ $('#reply').textContent=key?info[key][1]:/project|spark|proyecto/.test(q)?'Spark AI is a proposed campus guide. Explore projects to see how it connects with students and Build Night.':'Try asking about projects, teams, Python or the next meetup.';
+ $('input').value='';
+};
+const paths=['M225 411 C430 289 530 176 745 160','M225 411 C378 504 530 605 639 720','M745 160 Q950 480 639 720'];
+$('#lights').innerHTML=paths.map((path,i)=>`<g><circle r="8" filter="url(#glow)"/><circle r="2.5" fill="white"/><animateMotion path="${path}" dur="${5+i}s" repeatCount="indefinite"/></g>`).join('');
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function motion(){
+ document.body.classList.toggle('paused',paused);
+ if(paused)$('svg').pauseAnimations();else $('svg').unpauseAnimations();
+ $('#motion').textContent=paused?'Play motion':'Pause motion'
+}
+$('#motion').onclick=()=>{paused=!paused;motion()};motion();
+</script>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPCC Computer Science Club • Layout study</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{background:#0c1016;margin:0;color:#f4f5f6;font:16px/1.5 Arial,sans-serif}
+button{background:none;border:0;padding:10px 0;font:inherit;color:inherit;cursor:pointer}
+button:hover{text-decoration:underline;text-underline-offset:5px}
+button:focus-visible{outline:3px solid #72d2ee;outline-offset:3px}
+aside,header,nav,.tabs,.brand,.hero,.event,.project,.people{display:flex;align-items:center}
+aside{justify-content:center;background:#141a22;font-size:13px;color:#adb7c5}
+.tabs,nav{gap:28px}
+.tabs button{border-bottom:3px solid transparent}
+[aria-pressed=true]{border-color:#b6a269!important;color:#f7dfa0;font-weight:bold}
+main,header,footer{width:min(1080px,88%);margin:auto}
+header,footer,.event,.project,.people{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #29313b}
+.brand{gap:14px;font-size:18px;font-weight:bold;line-height:1.25;letter-spacing:-.5px}
+.brand small{display:block;margin-bottom:3px;font-size:10px}
+.logo{font:bold 30px monospace;letter-spacing:-4px;border-bottom:4px solid #b6a269;padding:0 5px 4px 0}
+nav{font-size:15px}
+.action{background:#b6a269;color:#101010;padding:11px 21px;font-weight:600;border-radius:4px}
+small{font:600 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.6px;color:#adb7c5}
+.hero{justify-content:space-between;gap:24px;padding:56px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(44px,6.1vw,80px);line-height:1.04;letter-spacing:-.06em;font-weight:600;margin:17px 0 20px}
+em{color:#e3cd93;font-style:normal;font-weight:500;letter-spacing:-.055em}
+p,footer{color:#adb7c5}
+p{max-width:47ch;font-size:18px}
+svg{width:36%;max-width:350px;height:auto}
+.event{padding:24px 0;border-block:1px solid #36404c;gap:20px}
+.event strong{margin-right:auto;font-size:20px}
+.link,.project b,dialog p button{color:#72d2ee;font-weight:600}
+h2{font-size:26px;letter-spacing:-1px}
+section{margin:40px 0}
+.project{width:100%;gap:15px;text-align:left;border-bottom:1px solid #29313b;padding:20px 0}
+.project strong{width:23%;font-size:21px;letter-spacing:-.6px}
+.project span{flex:1;color:#adb7c5}
+.project b{font-size:22px}
+.index{padding-top:52px}
+.index .project{padding:30px 0}
+.index .project strong{font-size:26px}
+.people{padding:24px 0;gap:16px}
+footer{border-top:1px solid #29313b;padding:24px 0;font-size:13px}
+.calendar{border-left:3px solid #b6a269;padding-left:36px;min-width:30%}
+.calendar strong{display:block;font-size:36px;letter-spacing:-2px}
+dialog{background:#151c26;color:#f4f5f6;border:0;border-top:5px solid #b6a269;max-width:min(92%,440px);padding:32px}
+dialog::backdrop{background:#04070cbd}
+dialog p{margin:16px 0 24px}
+dialog p button{display:block}
+@media(max-width:760px){
+header,.hero,.event,.people{flex-direction:column;align-items:start;gap:15px}
+nav{justify-content:space-between;width:100%;gap:5px;font-size:14px}
+.action{padding:10px 12px}
+.tabs{gap:18px}
+.hero,.index{padding:36px 0}
+.hero svg{display:none}
+.event{gap:5px}
+.project{flex-wrap:wrap;gap:5px}
+.project strong{width:85%}
+.project span{order:3;flex-basis:100%}
+.calendar{padding-left:16px}
+p{font-size:16px}
+section{margin:24px 0}
+}
+button:hover{color:#72d2ee}
+.action:hover{background:#e3cd93;color:#101010;text-decoration:none}
+.project:hover{background:#131a23;text-decoration:none}
+.hero svg{background:radial-gradient(ellipse,#00739624,transparent 68%)}
+.hero circle{filter:drop-shadow(0 0 9px #35caff)}
+.brand small,.hero small,.event small,.index small{color:#d4be86;font-family:monospace}
+.logo{color:#e3cd93}
+</style>
+<aside><div class="tabs" id="tabs" aria-label="Layout options"></div></aside>
+<header><div class="brand"><span class="logo" aria-hidden="true">&lt;/&gt;</span><div><small>Central Piedmont</small>Computer Science Club</div></div><nav id="nav"></nav></header>
+<main id="view"></main>
+<footer>Student-led at Central Piedmont • Design preview only. All names, projects and meetings are examples.</footer>
+<dialog id="popup"><small>Club preview</small><h2 id="subject"></h2><p id="detail"></p><form method="dialog"><button class="action">Back to portal</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),projects=[
+['Spark AI','Python / AI','A campus guide that answers questions in two languages.','Help test bilingual answers and improve the questions.'],
+['Study Map','React / Maps','Find a quiet study spot between classes.','Sketch a mobile map or help test keyboard navigation.'],
+['Pixel Run','Game development','A student-built arcade game with pixel art.','Join the sprite design and playtesting team.']];
+const info={Join:['Join the club','The interest form will ask for your name, email and interests. This preview does not collect information.'],Events:['Build night','Thursday, January 21 · 4–5 PM · Campus lab. Bring a laptop or pair up with another student. Beginners welcome.'],Members:['Meet the team','Alex Chen · AI and Python. Jules Ortiz · Web design. Sam Reed · Game development.'],Projects:['Explore projects',projects.map(x=>x[0]).join(' • ') ]};
+projects.forEach(x=>info[x[0]]=[x[0],x[3]]);
+const btn=(id,label=id,cls='')=>`<button class="${cls}" data-item="${id}">${label}</button>`;
+$('nav').innerHTML=['Projects','Members','Events'].map(x=>btn(x)).join('')+btn('Join','Join club','action');
+const orbit = `<svg viewBox="0 0 360 320" aria-hidden="true">
+  <g fill="none" stroke="#d6bd7f" stroke-width="1.1">
+    ${Array.from({length:28},(_,j)=>`<ellipse cx="180" cy="160" rx="151" ry="68" transform="rotate(${j*5-64} 180 160)"/>`).join('')}
+  </g>
+  <circle cx="180" cy="160" r="9" fill="#72d2ee"/>
+</svg>`;
+const meeting = `<div class="event"><small>Next meeting</small><strong>Build night</strong>
+<span>Jan 21 &nbsp;·&nbsp; 4 PM &nbsp;·&nbsp; Campus lab</span>${btn('Events','Details →','link')}</div>`;
+const list = projects.map(([name,tag,desc])=>`<button class="project" data-item="${name}">
+  <strong>${name}</strong><span>${desc}</span><b aria-hidden="true">→</b></button>`).join('');
+const people = `<div class="people"><h2>Club members</h2>${btn('Members','Meet the team →','link')}</div>`;
+const views = [
+  () => `<div class="hero"><div><small>Charlotte, NC &nbsp; / &nbsp; Student-led</small>
+    <h1>Learn to code.<br><em>Build together.</em></h1>
+    <p>Meet other Central Piedmont students and work on real projects. Beginners are welcome.</p></div>${orbit}</div>
+    ${meeting}<section><h2>Student projects</h2>${list}</section>`,
+  () => `<div class="index"><small>Student showcase</small><h1>Our <em>projects.</em></h1>
+    <p>Pick a project to see where you can help.</p><section>${list}</section></div>${meeting}${people}`,
+  () => `<div class="hero"><div><small>Next meeting</small><h1>Build <em>night.</em></h1>
+    <p>Bring an idea or join a team. We’ll pair you with another student for an hour of coding.</p></div>
+    <div class="calendar"><small>Thursday</small><strong>January 21</strong><p>4–5 PM · Campus lab</p>
+    ${btn('Events','Meeting details →','link')}</div></div>
+    ${people}<section><h2>Projects to join</h2>${list}</section>`
+];
+function render(i){$('view').innerHTML=views[i]();[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+$('tabs').innerHTML=['A · Community','B · Projects','C · Events'].map((x,i)=>`<button onclick="render(${i})">${x}</button>`).join('');render(0);
+document.addEventListener('click',e=>{let k=e.target.closest("button")?.dataset.item;if(!k)return;let [title,body]=info[k];$('subject').textContent=title;$('detail').textContent=body;if(k==='Projects')projects.forEach(x=>$('detail').insertAdjacentHTML('beforeend',btn(x[0])));if(!$('popup').open)$('popup').showModal()})
+</script></html>
